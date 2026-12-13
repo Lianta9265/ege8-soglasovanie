@@ -1,0 +1,251 @@
+:root{--emerald:#087957;--emerald-light:#e5f5ec}header{padding-top:28px}h1{font-size:clamp(30px,4vw,46px);margin-bottom:27px}nav button[data-tab=rules]{box-shadow:inset 0 3px var(--amber)}.toolbar{gap:8px}.toolbar>button{padding:9px 12px}#filter{max-width:650px}#card-id{font-size:22px;letter-spacing:.4px;overflow-wrap:anywhere}.feedback-rule{color:var(--plum);font-weight:700}.result:not(.bad){background:var(--emerald-light);color:#066344;border-color:var(--emerald)}.rule-index-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 30px}.rule-index-list a{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid #c7bec9;border-radius:12px;padding:12px;text-decoration:none;line-height:1.4}.rule-index-list .rule-index{width:32px;height:32px;font-size:17px}.rule-index-list small{margin-left:auto;white-space:nowrap;font-weight:700;color:var(--turq)}.memo-title{font-size:30px;line-height:1.3;color:var(--plum);margin-top:0}.rule-body{font-size:19px;line-height:1.65}.main-part{background:#d9eeeb;color:#075c59;border-bottom:2px solid #27867e}.predicate{background:#ede0ee;color:#593251;border-bottom:3px double #9f6e99;padding:2px 5px;border-radius:4px}.changed-good{background:#ddf4e7;color:#076044;border-bottom:3px double #23976e;padding:2px 5px;border-radius:4px;font-weight:700}.wrong{text-decoration:none;color:var(--coral);border-bottom:3px double #ba6058}.scheme{background:#f2f6f4;border-color:#a0c6bf;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.scheme-step{padding:10px 13px;border:1px solid #c2d3cf;background:white;border-radius:10px}.scheme-join{font-size:25px;color:var(--turq);font-weight:700}.good .label{color:var(--emerald)}.memo-box.good{border-color:#8cb9a2;background:#f3fcf6}.memo-source{font-size:14px;color:var(--muted)}.memo-reference{font-size:15px;border-top:1px solid var(--line);margin-top:23px;padding-top:16px}.memo-reference ul{padding-left:24px}.memo-count{font-size:15px;color:var(--muted);margin-top:12px}.rule-card{scroll-margin-top:15px}.rule-card:target{border:2px solid var(--turq)}.rule-body h4{font-size:21px;color:var(--plum);margin:23px 0 10px}.rule-body .memo-box h4{margin-top:0}.rule-card>summary span:last-child{min-width:0}.journal-item .sentence{font-size:21px}.navigation{margin-bottom:20px}#edit-fields>.primary{margin-top:20px}#editor-list{margin-top:20px}pre{max-width:100%}#source{max-height:360px}.single-memo header{padding-bottom:22px}.single-memo header h1{margin-bottom:10px}.single-memo header a{color:white}.single-memo .rule-card{margin-top:0}.single-memo main{max-width:1000px}.single-memo .rule-card>summary{display:none}.single-memo .rule-body{padding:30px}.standalone-link{display:inline-block;margin-top:12px;font-size:15px}.analysis .grammar-line{font-size:19px}.analysis .grammar-line strong{color:var(--plum)}#corrected{font-size:21px;margin-bottom:0}.check-label input{flex-shrink:0}.empty p{max-width:700px}@media(max-width:700px){h1{letter-spacing:-.4px}.rule-index-list{grid-template-columns:1fr}#card-id{font-size:18px}#copy-id{font-size:13px;padding:8px}.sentence{font-size:24px}.memo-title{font-size:26px}.scheme{flex-direction:column;align-items:stretch}.scheme-join{line-height:1;transform:rotate(90deg)}.rule-prompt button{flex:1}.memo-grid p{overflow-wrap:anywhere}.single-memo .rule-body{padding:16px}#jump-form button{font-size:15px}.form-row{grid-template-columns:1fr}nav button{font-size:14px;padding-left:9px;padding-right:9px}.rule-index-list a{font-size:17px}.rule-card>summary{font-size:18px}.memo-count{font-size:14px}.card-top{gap:7px}.card-top>div{min-width:0}.memo-reference a{overflow-wrap:anywhere}}
+
+/* Rule diagrams, comparison rows and source notes */
+.memo-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+.memo-diagram.flow {
+  padding: 16px;
+  background: #f0f7f4;
+  border: 1px solid #a0c6bf;
+  border-radius: 14px;
+}
+.memo-diagram.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  align-items: stretch;
+}
+.diagram-node {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  background: #fff;
+  border: 1px solid #b3cdc6;
+  border-radius: 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.compare .diagram-node {
+  background: #f6f2f7;
+  border-color: #d1c3d1;
+  border-top: 3px solid var(--plum);
+}
+.diagram-arrow {color: var(--turq); font-weight: 700}
+.memo-model {margin: 14px 0; padding: 15px 18px; border: 1px solid #d3d7cb; border-radius: 12px; background: #fffdf8}
+.memo-model h5 {margin: 0; color: var(--plum); font-size: 1.12rem; line-height: 1.35}
+.memo-model p {margin: 0; font-size: 1rem}
+.memo-model .memo-diagram {margin: 10px 0}
+.memo-exam {padding: 14px 16px; margin-top: 20px; background: #fff8e5; border: 1px solid #e1c794; border-radius: 12px}
+.memo-exam-case {margin-top: 14px; border-top: 1px solid #e1c794; padding-top: 10px}
+.memo-exam-case p {margin: 6px 0}
+.memo-exam-text {font-size: 1.1rem}
+.memo-exam strong, .memo-reference summary {color: var(--plum)}
+@media (max-width: 700px) {
+  .memo-diagram.flow {flex-direction: column; align-items: stretch; gap: 6px; padding: 10px}
+  .diagram-arrow {align-self: center; transform: rotate(90deg)}
+  .memo-model {padding: 12px}
+  .memo-model .diagram-node {padding: 9px}
+}
+
+.memo-attribute { color:#795004; font-weight:750; }
+
+.memo-picture {
+  display:block;
+  max-width:100%;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+.memo-picture img {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.memo-picture-caption {
+  display:block;
+  padding:8px 12px;
+  border-top:1px solid var(--line);
+  font-size:15px;
+  text-align:center;
+}
+.memo-examples {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin-top:18px;
+  padding:8px 18px;
+  border-radius:10px;
+  font-weight:700;
+  text-decoration:none;
+}
+.rule-tree {display:grid; gap:.45rem; padding-inline-start:1.2rem; margin:.35rem 0;}
+.rule-tree li {min-width:0;}
+.rule-tree a span {min-width:0; overflow-wrap:anywhere;}
+.rule-tree a small {flex:none;}
+.rule-children {margin-top:1rem;}
+#rule-index {display:block;}
+.single-memo .rule-children .rule-card > summary {display:flex;}
+
+/* A shared visual rhythm for navigation, practice and reference cards. */
+:root {
+  --surface-border: #c6d5cf;
+  --surface-shadow: 0 4px 16px rgba(46, 39, 49, .06);
+}
+body {background: #f4f3ed}
+header {background: #4c304b}
+main {padding-top: 30px}
+h2 {letter-spacing: -.025em}
+button, .file-button, .memo-examples {
+  transition: background-color .16s ease, border-color .16s ease,
+    color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+button:not(:disabled):hover, .file-button:hover, .memo-examples:hover {
+  box-shadow: 0 3px 9px rgba(8, 75, 70, .14);
+}
+button:not(:disabled):active, .file-button:active, .memo-examples:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+nav button:not(:disabled):hover {box-shadow: none}
+nav button.selected {background: #f4f3ed}
+.exercise, .empty, .journal-item, aside, form#card-form, .backup {
+  border-color: var(--surface-border);
+  box-shadow: var(--surface-shadow);
+}
+.exercise {border-top-color: var(--turq)}
+.section-heading {gap: 20px; align-items: center}
+.section-heading h2 {max-width: 850px; margin-bottom: 0}
+#rules .section-heading .eyebrow {color: var(--turq); margin-bottom: 8px}
+
+/* The outline retains its nested lists and links. */
+#rule-index {margin: 26px 0 42px}
+.rule-tree {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.rule-tree > li {min-width: 0}
+.rule-index-list .rule-tree a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 15px 18px;
+  background: #fffdf8;
+  border: 1px solid #bdcec7;
+  border-left: 4px solid var(--turq);
+  border-radius: 13px;
+  color: var(--plum);
+  font-weight: 650;
+  line-height: 1.4;
+  box-shadow: 0 2px 8px rgba(46, 39, 49, .04);
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.rule-index-list .rule-tree a:hover {
+  background: #eff8f4;
+  border-color: #6aa49a;
+  border-left-color: var(--turq);
+  box-shadow: 0 4px 12px rgba(8, 75, 70, .09);
+}
+.rule-index-list .rule-tree a small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid #b9d9cd;
+  border-radius: 999px;
+  background: #e5f4ed;
+  color: #075c53;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.rule-tree .rule-tree {
+  margin: 8px 0 4px 20px;
+  padding-left: 14px;
+  border-left: 2px solid #d7b867;
+  gap: 7px;
+}
+.rule-index-list .rule-tree .rule-tree a {
+  min-height: 56px;
+  padding: 12px 15px;
+  background: #f1f7f3;
+  border-left-width: 1px;
+  border-color: #c9ded5;
+  font-size: .94em;
+  font-weight: 600;
+}
+.rule-index-list .rule-tree .rule-tree a:hover {
+  background: #e4f2ec;
+  border-color: #74aaa0;
+}
+
+/* Rule explanations and examples share the same card treatment. */
+#memo-list > .rule-card, .single-memo main > .rule-card {
+  border-color: #b8cdc4;
+  border-radius: 17px;
+  box-shadow: var(--surface-shadow);
+}
+.rule-card > summary {
+  transition: background-color .16s ease, color .16s ease;
+}
+.rule-card > summary:hover {background: #edf7f2}
+.rule-card > summary::after {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border: 1px solid #bcd5ca;
+  border-radius: 50%;
+  background: #f0f8f4;
+  color: var(--turq);
+  line-height: 1;
+}
+.rule-card[open] > summary {background: #e8f3ee; border-color: #c4d9cf}
+.rule-body {padding: 26px; overflow-wrap: anywhere}
+.rule-body > p:first-child {font-size: 1.06em; line-height: 1.55}
+.rule-body > p:first-child strong {color: var(--turq)}
+.memo-grid {gap: 12px; margin: 18px 0 10px}
+.memo-box {border-radius: 12px; padding: 17px 19px}
+.memo-box.bad {border-left: 4px solid var(--coral)}
+.memo-box.good {border-left: 4px solid var(--emerald)}
+.memo-source {margin: 8px 0 18px; line-height: 1.45}
+.memo-examples {background: var(--turq); color: white; border: 1px solid var(--turq)}
+.memo-examples:hover {background: #075451; color: white}
+.standalone-link {margin-right: 16px}
+.rule-children {
+  margin-top: 26px;
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid #dfbe71;
+}
+.rule-children .rule-card {background: #f5faf7; border-color: #c5dcd1; box-shadow: none}
+.rule-children .rule-card > summary {font-size: 19px}
+
+@media (max-width: 700px) {
+  main {padding-top: 22px}
+  .section-heading {align-items: flex-start}
+  #rule-index {margin: 20px 0 30px}
+  .rule-index-list .rule-tree a {gap: 10px; padding: 12px; font-size: 16px}
+  .rule-index-list .rule-tree a small {font-size: 12px; padding: 4px 7px}
+  .rule-tree .rule-tree {margin-left: 9px; padding-left: 9px}
+  .rule-index-list .rule-tree .rule-tree a {padding: 10px; font-size: 15px}
+  .rule-body {padding: 17px}
+  .rule-children {padding-left: 10px}
+  .rule-children .rule-card > summary {font-size: 17px}
+  .memo-box {padding: 14px}
+  .navigation button {min-width: 0}
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .file-button, .memo-examples, .rule-tree a, .rule-card > summary {transition: none}
+}
+
+/* Start screen */
+.start-cover {max-width: 720px; margin: 0 auto; display: grid; justify-items: center; gap: 20px}
+.start-cover img {display: block; width: 100%; height: auto; border-radius: 16px}
+.start-cover button {min-width: 160px}
